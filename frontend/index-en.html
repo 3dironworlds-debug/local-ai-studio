@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d1119">
+<title>Local AI Studio · 1.5.1</title>
+<link rel="stylesheet" href="/static/style.css?v=151">
+</head>
+<body>
+<div class="layout" id="layout">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">✦</div><div><b>Local AI Studio</b><small>Offline AI assistant <span class="version">v1.5.1</span></small></div></div>
+  <button class="primary" id="newChat"><span>＋</span> New chat <kbd>Ctrl N</kbd></button>
+  <a class="languageSwitch" href="/">فارسی</a><div class="sideHeader"><span>Chat history</span><button id="findMessages" title="Search messages in this chat">⌕</button></div>
+  <nav id="chatList" class="chatlist"></nav>
+  <div class="sidebottom">
+   <button class="sidebtn" id="openAcceleration"><span>⚡</span> CPU + GPU acceleration <b>↗</b></button>
+   <button class="sidebtn" id="openModelManager"><span>◈</span> Model manager <b>↗</b></button>
+   <button class="sidebtn" id="openProjectPanel"><span>▤</span> Project explorer <b>↗</b></button>
+   <button class="sidebtn" id="openFiles"><span>⌕</span> Search files</button>
+   <button class="sidebtn" id="openChanges"><span>↺</span> Restorable revisions</button>
+   <button class="sidebtn" id="openContextLibrary"><span>◫</span> Virtual context library</button>
+   <button class="sidebtn" id="openStats"><span>◫</span> Statistics and tokens</button>
+   <button class="sidebtn" id="openMemory"><span>◈</span> Small memory</button>
+   <button class="sidebtn" id="exportAll"><span>⇩</span> Export project ZIP</button>
+   <button class="sidebtn" id="exportHistory"><span>↧</span> Export chat history</button>
+   <div class="serverLine"><span id="serverDot" class="dot"></span><span id="serverText">Checking model connection...</span></div>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <div class="modelIdentity"><button class="mobilemenu" id="mobileMenu" aria-label="Menu">☰</button><div class="modelSymbol">◉</div><div><strong id="modelName">gpt-oss-20b</strong><span id="modelCaption">Local connection to llama.cpp</span></div></div>
+   <div class="metrics"><div><span>Chat usage</span><b id="totalTokens">0</b></div><div><span>Context capacity</span><b id="contextTokens">32,768</b></div><button id="toggleInspector" class="iconbtn" title="Show/hide project explorer">▥</button></div>
+  </header>
+  <div class="contextTrack"><span id="contextFill"></span></div>
+  <div class="conversation" id="conversation">
+   <div class="welcome"><div class="welcomeMark">✦</div><span class="eyebrow">Offline assistant with tools</span><h1>What project shall we work on today?</h1><p>Drop files, code or ZIP; the app inspects the file structure and delivers results without sending the whole project to the model.</p>
+    <div class="chips"><button data-prompt="Identify the attached project and explain its architecture and entry points with evidence.">▤ Identify project</button><button data-prompt="Build a project map and use code tools to find important classes and functions.">⌘ Code map</button><button data-prompt="Find potential issues through targeted searches, then explain proposed fixes and improvements.">◇ Review issues</button></div>
+   </div>
+  </div>
+  <div class="bottomPanel" id="dropzone">
+   <div id="statusBar" class="statusBar hidden"><span class="spinner"></span><span id="progressText">Processing...</span></div>
+   <div class="pending" id="pending"></div>
+   <div class="composer">
+    <textarea id="prompt" rows="2" placeholder="Ask a question, attach files, or request a ZIP..." aria-label="Message" spellcheck="false"></textarea>
+    <div class="composerActions">
+     <div class="leftButtons"><label class="attach" title="Attach one or more files">＋ Attach<input type="file" id="fileInput" multiple hidden></label><select id="mode" title="Processing mode and tool rounds"><option value="quick">Quick · Low cost</option><option value="balanced" selected>Balanced</option><option value="deep">Deep analysis</option></select><label class="permission" title="Only for models supporting vision via mmproj"><input type="checkbox" id="visionEnable"><span>Image vision</span></label><label class="permission" title="Warning: Python execution is not securely sandboxed"><input type="checkbox" id="pythonEnable"><span>Run Python</span></label></div>
+     <div class="rightButtons"><span id="inputTokens" title="Estimated or actual message token count">0 tokens</span><button class="send" id="send" title="Send (Ctrl+Enter)">↑</button><button class="stop hidden" id="stop" title="Stop response">■</button></div>
+    </div>
+   </div>
+   <div class="footnote">Disk-backed virtual library for millions of tokens • Launch models inside the app · Metadata detection and actual context checks • File paths restricted to this chat workspace • Ctrl+Enter Send</div>
+  </div>
+ </main>
+ <aside class="inspector hidden" id="inspector">
+  <div class="inspectorHead"><strong>Project explorer</strong><button class="iconbtn" id="closeInspector" title="Close">×</button></div>
+  <div class="inspectorTabs"><button class="active" data-inspect-tab="files">Files</button><button data-inspect-tab="search">Search</button><button data-inspect-tab="changes">Changes</button></div>
+  <div class="inspectorBody" id="inspectorBody"></div>
+  <div class="inspectorFoot"><span>Text search: FTS5</span><span>Entirely local</span></div>
+ </aside>
+</div>
+<div id="overlay" class="overlay hidden"><div class="dialog"><div class="dialoghead"><h2 id="dialogTitle">Dialog</h2><button id="closeDialog" aria-label="Close">×</button></div><div id="dialogBody" class="dialogbody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app-en.js?v=151" defer></script>
+</body>
+</html>

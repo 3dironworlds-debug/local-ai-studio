@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0d1119">
+<title>Local AI Studio · 1.5.1</title>
+<link rel="stylesheet" href="/static/style.css?v=15">
+</head>
+<body>
+<div class="layout" id="layout">
+ <aside class="sidebar" id="sidebar">
+  <div class="brand"><div class="brandmark">✦</div><div><b>Local AI Studio</b><small>دستیار هوشمند آفلاین <span class="version">v1.5.1</span></small></div></div>
+  <button class="primary" id="newChat"><span>＋</span> گفت‌وگوی جدید <kbd>Ctrl N</kbd></button>
+  <a class="languageSwitch" href="/en">English</a><div class="sideHeader"><span>تاریخچهٔ گفتگو</span><button id="findMessages" title="جست‌وجوی پیام‌های همین گفتگو">⌕</button></div>
+  <nav id="chatList" class="chatlist"></nav>
+  <div class="sidebottom">
+   <button class="sidebtn" id="openAcceleration"><span>⚡</span> شتاب‌دهی CPU + GPU <b>↗</b></button>
+   <button class="sidebtn" id="openModelManager"><span>◈</span> مدیریت و اجرای مدل‌ها <b>↗</b></button>
+   <button class="sidebtn" id="openProjectPanel"><span>▤</span> کاوشگر پروژه <b>↗</b></button>
+   <button class="sidebtn" id="openFiles"><span>⌕</span> جست‌وجوی فایل‌ها</button>
+   <button class="sidebtn" id="openChanges"><span>↺</span> نسخه‌های قابل بازگردانی</button>
+   <button class="sidebtn" id="openContextLibrary"><span>◫</span> کتابخانهٔ کانتکست مجازی</button>
+   <button class="sidebtn" id="openStats"><span>◫</span> آمار و توکن‌ها</button>
+   <button class="sidebtn" id="openMemory"><span>◈</span> حافظهٔ کوچک</button>
+   <button class="sidebtn" id="exportAll"><span>⇩</span> خروجی ZIP از پروژه</button>
+   <button class="sidebtn" id="exportHistory"><span>↧</span> خروجی تاریخچه گفتگو</button>
+   <div class="serverLine"><span id="serverDot" class="dot"></span><span id="serverText">در حال بررسی اتصال مدل...</span></div>
+  </div>
+ </aside>
+ <main class="main">
+  <header class="topbar">
+   <div class="modelIdentity"><button class="mobilemenu" id="mobileMenu" aria-label="فهرست">☰</button><div class="modelSymbol">◉</div><div><strong id="modelName">gpt-oss-20b</strong><span id="modelCaption">اتصال محلی به llama.cpp</span></div></div>
+   <div class="metrics"><div><span>مصرف این گفتگو</span><b id="totalTokens">۰</b></div><div><span>ظرفیت کانتکست</span><b id="contextTokens">۳۲٬۷۶۸</b></div><button id="toggleInspector" class="iconbtn" title="نمایش/بستن کاوشگر پروژه">▥</button></div>
+  </header>
+  <div class="contextTrack"><span id="contextFill"></span></div>
+  <div class="conversation" id="conversation">
+   <div class="welcome"><div class="welcomeMark">✦</div><span class="eyebrow">دستیار آفلاین مجهز به ابزار</span><h1>امروز روی چه پروژه‌ای کار کنیم؟</h1><p>فایل، کد یا ZIP را رها کنید؛ نرم‌افزار بدون ارسال کل پروژه به مدل، ساختار فایل‌ها را بررسی می‌کند و خروجی تحویل می‌دهد.</p>
+    <div class="chips"><button data-prompt="پروژهٔ پیوست شده را شناسایی کن، معماری و نقاط ورود آن را با شواهد توضیح بده.">▤ شناسایی پروژه</button><button data-prompt="نقشهٔ پروژه را بساز و کلاس‌ها و توابع مهم را به کمک ابزارهای کد پیدا کن.">⌘ نقشهٔ کد</button><button data-prompt="مشکلات احتمالی پروژه را ابتدا با جست‌وجوی دقیق پیدا کن، سپس راهکار و اصلاحات پیشنهادی را توضیح بده.">◇ بررسی مشکلات</button></div>
+   </div>
+  </div>
+  <div class="bottomPanel" id="dropzone">
+   <div id="statusBar" class="statusBar hidden"><span class="spinner"></span><span id="progressText">در حال پردازش...</span></div>
+   <div class="pending" id="pending"></div>
+   <div class="composer">
+    <textarea id="prompt" rows="2" placeholder="یک سؤال بپرسید، فایل بفرستید یا درخواست ساخت ZIP کنید..." aria-label="پیام" spellcheck="false"></textarea>
+    <div class="composerActions">
+     <div class="leftButtons"><label class="attach" title="ارسال یک یا چند فایل">＋ فایل<input type="file" id="fileInput" multiple hidden></label><select id="mode" title="حالت پردازش و تعداد مرحله‌های ابزار"><option value="quick">سریع · کم‌مصرف</option><option value="balanced" selected>متعادل</option><option value="deep">تحلیل عمیق</option></select><label class="permission" title="فقط برای مدل‌هایی که با mmproj پشتیبانی بینایی دارند"><input type="checkbox" id="visionEnable"><span>بینایی تصویر</span></label><label class="permission" title="هشدار امنیتی: اجرای Python در یک sandbox امن نیست"><input type="checkbox" id="pythonEnable"><span>اجرای Python</span></label></div>
+     <div class="rightButtons"><span id="inputTokens" title="شمارش تقریبی یا واقعی توکن متن پیام">۰ توکن</span><button class="send" id="send" title="ارسال (Ctrl+Enter)">↑</button><button class="stop hidden" id="stop" title="توقف پاسخ">■</button></div>
+    </div>
+   </div>
+   <div class="footnote">کتابخانهٔ مجازی تا میلیون‌ها توکن با جست‌وجوی دیسکی • اجرای مدل از درون برنامه · تشخیص متادیتا و بررسی کانتکست واقعی • مسیرهای فایل محدود به فضای همین گفتگو • Ctrl+Enter ارسال</div>
+  </div>
+ </main>
+ <aside class="inspector hidden" id="inspector">
+  <div class="inspectorHead"><strong>کاوشگر پروژه</strong><button class="iconbtn" id="closeInspector" title="بستن">×</button></div>
+  <div class="inspectorTabs"><button class="active" data-inspect-tab="files">فایل‌ها</button><button data-inspect-tab="search">جست‌وجو</button><button data-inspect-tab="changes">تغییرات</button></div>
+  <div class="inspectorBody" id="inspectorBody"></div>
+  <div class="inspectorFoot"><span>جست‌وجوی متن: FTS5</span><span>کاملاً محلی</span></div>
+ </aside>
+</div>
+<div id="overlay" class="overlay hidden"><div class="dialog"><div class="dialoghead"><h2 id="dialogTitle">پنجره</h2><button id="closeDialog" aria-label="بستن">×</button></div><div id="dialogBody" class="dialogbody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="/static/app.js?v=15" defer></script>
+</body>
+</html>

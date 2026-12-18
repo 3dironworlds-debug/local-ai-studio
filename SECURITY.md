@@ -1,0 +1,3 @@
+# Security
+
+This project is a development preview for a single trusted local user. Do not bind to public interfaces or expose the local API through a reverse proxy. The Python tool is not a sandbox; code can run with the user's privileges. Local data are unencrypted. Use trusted model runtimes and treat model outputs as untrusted. Review all changes and use a separate disposable environment for risky tasks. Do not publish runtime data, models, credentials, or confidential uploads. Report issues without posting private files or exploit details in public; use a private disclosure channel agreed with the maintainer. No independent security audit has been performed.

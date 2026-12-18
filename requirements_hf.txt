@@ -1,0 +1,11 @@
+# OPTIONAL alternative to llama.cpp for local Transformers safetensors folders.
+# Install only via INSTALL_SAFETENSORS.bat. Torch wheels/CUDA support vary by system.
+torch>=2.5
+transformers>=4.51
+accelerate>=1.4
+safetensors>=0.5
+fastapi>=0.110,<1
+uvicorn>=0.27,<1
+pydantic>=2,<3
+
+psutil>=6,<8

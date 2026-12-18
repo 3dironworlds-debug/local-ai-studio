@@ -1,0 +1,7 @@
+The app is fully local at runtime. Python packages need to be installed once.
+On an internet-enabled computer, use:
+  python -m pip download -r requirements.txt -d wheels
+Copy wheels into project folder, then on offline PC:
+  py -3 -m venv .venv
+  .venv\Scripts\python.exe -m pip install --no-index --find-links wheels -r requirements.txt
+Then START_AI_STUDIO.bat will reuse the existing .venv, without downloading anything.

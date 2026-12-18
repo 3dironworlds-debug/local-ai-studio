@@ -1,0 +1,1 @@
+Model management endpoints are limited to 127.0.0.1 and protected by an ephemeral confirmation header. These endpoints can start subprocesses, so do not expose this web application to the LAN or through a reverse proxy.
